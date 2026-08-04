@@ -1,12 +1,13 @@
 ﻿# Job Reach
 
-Tiny job finder: **FastAPI on Render** + **Vite UI on Netlify**.
+Tiny job finder: **FastAPI on Render** + **Vite UI on Vercel**.
 
 - Search jobs (DuckDuckGo)
 - Read postings (Jina Reader)
 - Does **not** auto-apply
 
-Repo: https://github.com/Musharraf-nawaz/Job-Reach
+Repo: https://github.com/Musharraf-nawaz/Job-Reach  
+API (live): https://job-reach.onrender.com
 
 ## Local
 
@@ -22,27 +23,29 @@ npm run dev
 
 ## Deploy
 
-### 1) Render (API)
+### 1) Render (API) — already live
 
-1. Open: https://dashboard.render.com/select-repo?type=web
-2. Connect `Musharraf-nawaz/Job-Reach`
-3. Settings:
-   - **Root Directory:** `job_search_api`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/health`
-4. Deploy → copy the URL (e.g. `https://job-search-api-xxxx.onrender.com`)
+https://job-reach.onrender.com
 
-Or use Blueprint: New → Blueprint → this repo (`render.yaml`).
+Health: `/health` · Docs: `/docs`
 
-### 2) Netlify (UI)
+### 2) Vercel (UI)
 
-1. Open: https://app.netlify.com/start/deploy?repository=https://github.com/Musharraf-nawaz/Job-Reach
-2. Settings:
-   - **Base directory:** `job_search_web`
-   - **Build command:** `npm run build`
-   - **Publish directory:** `job_search_web/dist`
-3. Env var: `VITE_API_URL` = your Render URL (no trailing slash)
-4. Deploy
+**Option A — Dashboard (easiest)**
 
-After both are live, open the Netlify site and search.
+1. Open: https://vercel.com/new/clone?repository-url=https://github.com/Musharraf-nawaz/Job-Reach&root-directory=job_search_web
+2. Or: https://vercel.com/new → Import `Musharraf-nawaz/Job-Reach`
+3. Set **Root Directory** to `job_search_web`
+4. Env var: `VITE_API_URL` = `https://job-reach.onrender.com` (no trailing slash)
+5. Deploy
+
+**Option B — CLI**
+
+```powershell
+cd job_search_web
+npm install
+npx vercel login
+npx vercel --prod -e VITE_API_URL=https://job-reach.onrender.com
+```
+
+After deploy, open the Vercel URL and search.
