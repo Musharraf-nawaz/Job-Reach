@@ -2,6 +2,9 @@
 
 Tiny Vite frontend for the Job Search API.
 
+**Live:** https://job-reach-ten.vercel.app  
+**API:** https://job-reach.onrender.com
+
 ## Local
 
 ```powershell
